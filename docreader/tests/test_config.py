@@ -11,6 +11,7 @@ class DocReaderConfigTest(unittest.TestCase):
             cfg = config.load_config()
 
         self.assertEqual(cfg.markitdown_max_workers, 1)
+        self.assertEqual(cfg.docling_max_workers, 1)
         self.assertEqual(cfg.pdf_render_max_workers, 1)
         self.assertEqual(cfg.pdf_render_dpi, 200)
         self.assertEqual(cfg.pdf_jpeg_quality, 90)
@@ -18,6 +19,7 @@ class DocReaderConfigTest(unittest.TestCase):
     def test_loads_parser_concurrency_env(self):
         env = {
             "DOCREADER_MARKITDOWN_MAX_WORKERS": "3",
+            "DOCREADER_DOCLING_MAX_WORKERS": "2",
             "DOCREADER_PDF_RENDER_MAX_WORKERS": "2",
             "DOCREADER_PDF_RENDER_DPI": "180",
             "DOCREADER_PDF_JPEG_QUALITY": "85",
@@ -26,6 +28,7 @@ class DocReaderConfigTest(unittest.TestCase):
             cfg = config.load_config()
 
         self.assertEqual(cfg.markitdown_max_workers, 3)
+        self.assertEqual(cfg.docling_max_workers, 2)
         self.assertEqual(cfg.pdf_render_max_workers, 2)
         self.assertEqual(cfg.pdf_render_dpi, 180)
         self.assertEqual(cfg.pdf_jpeg_quality, 85)
@@ -34,6 +37,7 @@ class DocReaderConfigTest(unittest.TestCase):
         dumped = config.dump_config()
 
         self.assertIn("DOCREADER_MARKITDOWN_MAX_WORKERS", dumped)
+        self.assertIn("DOCREADER_DOCLING_MAX_WORKERS", dumped)
         self.assertIn("DOCREADER_PDF_RENDER_MAX_WORKERS", dumped)
         self.assertIn("DOCREADER_PDF_RENDER_DPI", dumped)
         self.assertIn("DOCREADER_PDF_JPEG_QUALITY", dumped)

@@ -2,6 +2,7 @@ import logging
 from typing import Any, Callable, Dict, List, Optional, Tuple, Type
 
 from docreader.parser.base_parser import BaseParser
+from docreader.parser.docling_parser import DoclingParser, docling_available
 from docreader.parser.doc_parser import DocParser
 from docreader.parser.docx2_parser import Docx2Parser
 from docreader.parser.epub_parser import EPUBParser
@@ -155,6 +156,26 @@ def _build_default_registry() -> ParserEngineRegistry:
             "csv": MarkitdownParser,
         },
         description="MarkItDown 解析引擎（微软 MarkItDown 库）",
+    )
+
+    reg.register(
+        "docling",
+        {
+            "md": DoclingParser,
+            "markdown": DoclingParser,
+            "pdf": DoclingParser,
+            "docx": DoclingParser,
+            "pptx": DoclingParser,
+            "xlsx": DoclingParser,
+            "html": DoclingParser,
+            "png": DoclingParser,
+            "jpg": DoclingParser,
+            "jpeg": DoclingParser,
+            "tiff": DoclingParser,
+        },
+        description="Docling parser engine",
+        check_available=docling_available,
+        unavailable_hint="Please install docling",
     )
 
     reg.register(

@@ -14,6 +14,7 @@ meaningful chunks for further processing and indexing.
 """
 
 from .doc_parser import DocParser
+from .docling_parser import DoclingParser
 from .docx2_parser import Docx2Parser
 from .excel_parser import ExcelParser
 from .image_parser import ImageParser
@@ -27,6 +28,7 @@ from .web_parser import WebParser
 __all__ = [
     "Docx2Parser",
     "DocParser",
+    "DoclingParser",
     "PDFParser",
     "MarkdownParser",
     "ImageParser",

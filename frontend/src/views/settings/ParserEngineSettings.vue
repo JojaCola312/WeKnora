@@ -396,6 +396,7 @@ const CONFIGURABLE_ENGINES = new Set(['mineru', 'mineru_cloud', 'paddleocr_vl', 
 const ENGINE_DOC_LINKS: Record<string, string> = {
   weknoracloud: 'https://developers.weixin.qq.com/doc/aispeech/knowledge/atomic_capability/atomic_interface.html',
   markitdown: 'https://github.com/microsoft/markitdown',
+  docling: 'https://github.com/docling-project/docling',
   mineru: 'https://github.com/opendatalab/MinerU',
   mineru_cloud: 'https://mineru.net/apiManage/docs',
   paddleocr_vl: 'https://github.com/PaddlePaddle/PaddleOCR',
@@ -468,10 +469,11 @@ const ENGINE_ORDER: Record<string, number> = {
   weknoracloud: 1,
   simple: 2,
   markitdown: 3,
-  mineru: 4,
-  mineru_cloud: 5,
-  paddleocr_vl: 6,
-  paddleocr_vl_cloud: 7,
+  docling: 4,
+  mineru: 5,
+  mineru_cloud: 6,
+  paddleocr_vl: 7,
+  paddleocr_vl_cloud: 8,
 }
 
 const sortedEngines = computed(() => {
